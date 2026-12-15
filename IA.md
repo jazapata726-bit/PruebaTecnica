@@ -1,0 +1,24 @@
+# Uso de IA
+
+## Herramienta y alcance
+
+Se utilizó ChatGPT con acceso al proyecto para orientar el uso de Git en IntelliJ, preparar las consultas de la Parte 2, ajustar los mensajes de los commits e implementar y probar la aplicación Laravel de la Parte 3.
+
+## Solicitudes principales
+
+- «explicame paso a paso como hacer un commit en inteli»
+- «en este mismo proyecto que subimos a git, necesito que le agregues ahora en un CONSULTAS.sql la respuesta de la parte 2 con la misma sintaxis que yo hice la parte 1»
+- «cambia los nombres de el primer commit y el segundo commit a uno correspondiente según lo que me piden en la pentultima página que me dice como deberian de ir los nombres de git - commit.»
+- «has toda la parte 3 de lo que te piden en el documento y de la forma en la que te lo piden»
+
+## Ajustes y motivos
+
+El solicitante pidió conservar su estilo al resolver SQL y corregir los mensajes iniciales de Git para cumplir el formato del enunciado. La IA aplicó los cambios y realizó las siguientes comprobaciones:
+
+- Cambió los mensajes de los dos primeros commits sin modificar el contenido de `RESPUESTAS.md` ni `CONSULTAS.sql`.
+- Usó las mismas validaciones al crear y editar, para que ambos formularios devuelvan los mensajes exigidos. Verificó que hoy sea una fecha válida y que ayer no lo sea.
+- Al volver al formulario después de un error, solo muestra texto en los campos. Esto evita un error al recibir un arreglo en lugar de una cadena.
+- Reunió el layout y las vistas en `resources/views/tareas/` al contrastar las rutas con las del enunciado.
+- Probó el guardado y la eliminación, el cambio de estado en ambos sentidos y los límites de 3, 100 y 500 caracteres. Las pruebas se ejecutan en una base en memoria para mantener separados los datos de prueba y los personales.
+
+En la Parte 3 la implementación y las pruebas fueron asistidas por IA. No se atribuyen al candidato correcciones manuales del código que no se hayan confirmado.
