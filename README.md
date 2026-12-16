@@ -6,6 +6,12 @@
 
 Aplicación de tareas personales hecha con **PHP 8.2.12**, **Laravel 11.57.2**, Blade y SQLite. No requiere registro. Permite crear y editar tareas, asignarles prioridad y fecha límite, cambiar su estado y eliminarlas con confirmación.
 
+## Demo en Render
+
+[Abrir Mis Tareas](https://mis-tareas-jazapata726.onrender.com/tareas)
+
+La demo usa el plan gratuito de Render y puede tardar cerca de un minuto en abrir después de un periodo de inactividad. **Usa solo datos ficticios.** Todas las personas que visitan la aplicación pueden ver, modificar y eliminar las tareas. La base SQLite es temporal y se pierde al suspender, reiniciar o volver a desplegar el servicio.
+
 ## Ejecutar en local
 
 Se necesita Git, Composer 2 y PHP 8.2 o superior compatible con las dependencias del proyecto. La extensión `pdo_sqlite` de PHP debe estar activa. En Windows, si no se cuenta con 7-Zip, también se recomienda habilitar `zip`. No es necesario iniciar MySQL ni instalar Node.js.
@@ -42,6 +48,8 @@ Se necesita Git, Composer 2 y PHP 8.2 o superior compatible con las dependencias
 
 ## Pruebas
 
+[Resultados de GitHub Actions para b724e8a](https://github.com/jazapata726-bit/PruebaTecnica/actions/runs/49695630183) · Pasaron las 20 pruebas de Laravel con 192 aserciones. La comprobación HTTP del contenedor también confirmó que `/tareas` respondió con código 200. El contenedor de pruebas y la demo usan PHP 8.3.
+
 [QA.md](QA.md) contiene 21 casos de prueba y seis reportes sobre el controlador de ejemplo del enunciado.
 
 Desde la carpeta `tareas`, ejecutar:
@@ -56,5 +64,5 @@ Las pruebas de funcionalidad usan SQLite en memoria, sin modificar la base local
 
 - La fecha límite se compara con el día actual en la zona horaria de Bogotá.
 - La aplicación usa CSS y JavaScript locales, sin compilación adicional. Para confirmar la eliminación se necesita JavaScript.
-- Se eligió Laravel 11 por el requisito de la prueba. Composer reporta avisos de seguridad en esta versión. Este proyecto se preparó para evaluación local, no para exponerlo en internet.
+- Se eligió Laravel 11 por el requisito de la prueba. Composer reporta avisos de seguridad en esta versión. La demo es temporal y está destinada únicamente a la evaluación. Evita usarla en producción.
 - La [teoría](RESPUESTAS.md), las [consultas en MySQL](CONSULTAS.sql) y el [registro de uso de IA](IA.md) están en la raíz. Las consultas de la Parte 2 corresponden a un ejercicio independiente: no se ejecutan en la base de tareas.
