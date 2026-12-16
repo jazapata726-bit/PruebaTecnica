@@ -1,0 +1,28 @@
+name: Pruebas de Mis Tareas
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laravel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar PHP 8.3 y dependencias bloqueadas
+        run: docker build --target pruebas -t tareas-test .
+      - name: Ejecutar todas las pruebas Feature en SQLite en memoria
+        run: docker run --rm tareas-test
+      - name: Construir la demo
+        run: docker build -t tareas-demo .
+      - name: Verificar que la demo responda por HTTP
+        run: |
+          docker run -d --name demo -p 127.0.0.1:10000:10000 tareas-demo
+          trap 'docker logs demo; docker rm -f demo' EXIT
+          curl --retry 12 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:10000/tareas -o /tmp/tareas.html
+          grep -q 'Mis Tareas' /tmp/tareas.html
+          grep -q 'Demo pública' /tmp/tareas.html
