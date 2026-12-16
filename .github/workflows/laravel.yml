@@ -23,6 +23,6 @@ jobs:
         run: |
           docker run -d --name demo -p 127.0.0.1:10000:10000 tareas-demo
           trap 'docker logs demo; docker rm -f demo' EXIT
-          curl --retry 12 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:10000/tareas -o /tmp/tareas.html
+          curl --retry 12 --retry-delay 2 --retry-all-errors --max-time 5 --retry-max-time 40 -fsS http://127.0.0.1:10000/tareas -o /tmp/tareas.html
           grep -q 'Mis Tareas' /tmp/tareas.html
           grep -q 'Demo pública' /tmp/tareas.html
