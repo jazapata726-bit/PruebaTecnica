@@ -38,3 +38,12 @@ La revisión de esta parte fue estática. Los casos de QA.md describen comprobac
 ## Revisión de la entrega
 
 ChatGPT (Codex) también preparó una versión breve de las 14 respuestas a partir del texto original para ajustarlas a la extensión solicitada. Completó la pregunta 6 sobre Composer y enlazó los casos de prueba desde el README. Las cuatro consultas se comprobaron con datos ficticios en SQLite en memoria. Esta comprobación cubrió la lógica de las consultas y queda pendiente su ejecución en MySQL.
+
+
+## Pruebas automatizadas y despliegue
+
+Solicitud resumida en español: completar los dos puntos opcionales de la prueba técnica.
+
+Después de la revisión estática, ChatGPT (Codex) ayudó a configurar Docker y GitHub Actions para ejecutar las pruebas existentes. En el primer intento pasaron las pruebas de Laravel, pero la petición HTTP se interrumpió mientras Apache iniciaba. Se añadieron reintentos con un límite de tiempo para comprobar la página cuando el servidor estuviera listo. En la ejecución de b724e8a pasaron 20 pruebas con 192 aserciones y la ruta /tareas respondió con HTTP 200.
+
+Con ayuda de un tercero se publicó la demo en el plan gratuito de Render. Se añadió un aviso de datos ficticios porque las tareas son públicas y temporales. Se creó una tarea de prueba, se marcó como completada, se cambió su prioridad y se eliminó al terminar.
