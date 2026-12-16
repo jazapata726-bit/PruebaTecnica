@@ -1,0 +1,17 @@
+**
+!tareas/
+!tareas/**
+!iniciar-demo.sh
+**/.env
+**/.env.*
+!tareas/.env.example
+**/vendor
+**/node_modules
+**/*.sqlite*
+**/*.log
+**/.git
+**/auth.json
+**/*.key
+tareas/storage/framework/**/*
+!tareas/storage/framework/**/.gitignore
+tareas/bootstrap/cache/*.php

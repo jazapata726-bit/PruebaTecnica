@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mis-tareas-jazapata726
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /tareas
+    autoDeploy: false
