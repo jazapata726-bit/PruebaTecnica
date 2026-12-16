@@ -22,3 +22,19 @@ El solicitante pidió conservar su estilo al resolver SQL y corregir los mensaje
 - Probó el guardado y la eliminación, el cambio de estado en ambos sentidos y los límites de 3, 100 y 500 caracteres. Las pruebas se ejecutan en una base en memoria para mantener separados los datos de prueba y los personales.
 
 En la Parte 3 la implementación y las pruebas fueron asistidas por IA. No se atribuyen al candidato correcciones manuales del código que no se hayan confirmado.
+
+## Parte 4 · Casos de prueba y revisión de código
+
+Se utilizó ChatGPT (Codex) para comparar el enunciado con el repositorio y preparar QA.md.
+
+Solicitud principal (extracto)
+
+> revisa este github el cual está la parte 1, 2 y 3 del documento que dice que es la prueba tecnica pasantia desarrollo y QA. Ahora, despues de leer lo que llevo, necesito que hagas la parte numero 4 que seria la ultima que me falta
+
+La IA separó los defectos del controlador de ejemplo de los hallazgos del proyecto. Por ejemplo, el fragmento del enunciado cambia el estado en memoria, mientras que el controlador del repositorio sí llama a save(). También distinguió entre pasar la validación y conseguir que la base de datos acepte el registro, porque una prioridad fuera del catálogo puede fallar al insertar.
+
+La revisión de esta parte fue estática. Los casos de QA.md describen comprobaciones propuestas. No se ejecutó la aplicación en esta revisión ni se atribuyen al candidato ajustes manuales sin confirmar.
+
+## Revisión de la entrega
+
+ChatGPT (Codex) también preparó una versión breve de las 14 respuestas a partir del texto original para ajustarlas a la extensión solicitada. Completó la pregunta 6 sobre Composer y enlazó los casos de prueba desde el README. Las cuatro consultas se comprobaron con datos ficticios en SQLite en memoria. Esta comprobación cubrió la lógica de las consultas y queda pendiente su ejecución en MySQL.

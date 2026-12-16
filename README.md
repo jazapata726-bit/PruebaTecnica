@@ -42,6 +42,8 @@ Se necesita Git, Composer 2 y PHP 8.2 o superior compatible con las dependencias
 
 ## Pruebas
 
+[QA.md](QA.md) contiene 21 casos de prueba y seis reportes sobre el controlador de ejemplo del enunciado.
+
 Desde la carpeta `tareas`, ejecutar:
 
 ```sh
